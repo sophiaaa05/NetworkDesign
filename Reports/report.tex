@@ -1,0 +1,194 @@
+% IK2215 Network Design Report Template
+% Created by Voravit Tanyingyong <voravit@kth.se>
+% Revised on 2023-08-25
+%
+% For how to use Overleaf and LaTeX, see Overleaf documentation below:
+% https://www.overleaf.com/learn
+%
+% Page limit: maximum 6 pages!
+% The TODO text contains a description of what you should consider in general and 
+% some questions that you should ask yourself while designing the network. 
+% They are there as a guideline, and you must remove them from your network design report!
+% The report should be written in your own words describing your network design.
+% Questions in TODO text must not be included as part of your report!
+% 
+\documentclass{article}
+\usepackage[a4paper, total={6in, 9in}]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tabto}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage[table]{xcolor}
+\usepackage[color=yellow]{todonotes}
+\usepackage{menukeys}
+%\usepackage[utf8]{inputenc}
+%\usepackage[english]{babel}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{Page \thepage \hspace{1pt} of \pageref{LastPage}}
+\newcommand\RED[1]{\textcolor{red}{#1}}
+
+\title{IK2215: Network Design Report}
+\author{
+\RED{First Author}\\
+<\RED{email1@kth.se}>
+\and
+\RED{Second Author}\\
+<\RED{email2@kth.se}>
+}
+% Just leave the date blank as it is. You do not need to have the date in the report.
+\date{}
+
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\textbf{\todo[inline]{All "TODO" boxes in yellow color are just guidelines and must be removed! 
+\newline
+All texts in red must be replaced with your own information in black color
+\newline
+Maximum Page Limit: 6 pages.
+}}
+
+\section{General Information}
+\textbf{ASN:} \RED{X}
+\tab
+\textbf{NETWORK:} 1.\RED{X}.0.0/20
+
+\section{Network overview}
+This section contains an overview of network design.
+
+\subsection{Network diagram}
+\todo[inline]{You must replace the figure below with your own ISP network. It should show how different devices are interconnected, which subnets are used, which device has which address and name, etc.
+See how to insert an image on \href{https://www.overleaf.com/learn/latex/Inserting_Images}{https://www.overleaf.com/learn/latex/Inserting\_Images}}
+The network design is illustrated in \figureautorefname~\ref{fig:your_figure} below.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{your_figure}
+    \caption{Network Diagram}
+    \label{fig:your_figure}
+\end{figure}
+
+\subsection{IP address allocation}
+\todo[inline]{How do you divide your IP address block within your network? Fill in IP addresses and domain names for each device interface in a table below. IP addresses should be written with CIDR notation, for example if a computer has an IP from a network identifier 192.168.0.0 with subnet mask 255.255.255.0 and a host identifier 5, then you write the IP address as 192.168.0.5/24}
+The IP addresses and domain names of all device interfaces are shown in the table below.
+
+\begin{center}
+\begin{tabular}{ |l|l|l|l| } 
+\hline
+\textbf{Device} & \textbf{Interface} & \textbf{IP address} & \textbf{Domain name} \\
+\hline
+r1 & eth0 & & \\ 
+r1 & eth1 & & \\ 
+r1 & eth2 & & \\ 
+r1 & eth3 & & \\ 
+r1 & dummy0 & & \\ 
+\hline
+r2 & eth0 & & \\ 
+r2 & eth1 & & \\ 
+r2 & eth2 & & \\ 
+r2 & dummy0 & & \\ 
+\hline
+r3 & eth0 & & \\ 
+r3 & eth1 & & \\ 
+r3 & eth2 & & \\ 
+r3 & eth3 & & \\ 
+r3 & dummy0 & & \\ 
+\hline
+r4 & eth0 & & \\ 
+r4 & eth1 & & \\ 
+r4 & eth2 & & \\ 
+r4 & dummy0 & & \\ 
+\hline
+s1 & eth0 & 1.\RED{X}.1.2/\RED{?} & ns.isp\RED{X}.lab \\
+s2 & eth0 & & \\ 
+s3 & eth0 & & \\ 
+\hline
+c1 & eth0 & & \\
+c2 & eth0 & & \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Routing and service implementation}
+This section describes ISP implementation to realize routing and service requirements.
+
+\subsection{Routing}
+This section describe ISP implementation to fulfill routing requirements.
+
+\subsubsection{Intra-domain routing}
+
+\todo[inline,caption={}]{Give a single sentence that briefly explains the reason why you chose a specific routing protocol for your network design. Then, you can focus on your design specific to your network. Explain your design and how you enforce the internal routing. Motivate why you want your traffic to traverse a certain path in your network. 
+All routers must have at least two disjoint paths, and your network must stay operational when one of the internal links fails. As stated in the guideline, we expect you to identify which path certain traffic will traverse. In particular, you need to identify which path is primary and which is secondary for each network/device to reach the others, including:
+\begin{itemize}
+  \item r1 to client network and vice versa
+  \item r1 to server network and vice versa
+  \item r2 to client network and vice versa
+  \item r2 to server network and vice versa
+  \item client network to server network and vice versa
+\end{itemize}
+}
+
+Table~\ref{tab:primary_path} and Table~\ref{tab:secondary_path} below show the primary and secondary routing paths respectively.
+
+% The table below shows the primary routing path between two devices, presented in a similar way as a bus fare matrix: each row represents a source with a path to each destination specified in each column, with each cell listing the intermediate path from the source to the destination.
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|m{1.5cm}||m{1.5cm}|m{1.5cm}|m{1.5cm}|m{1.5cm}|}
+        \hline
+        \textbf{Path} & \textbf{r1} & \textbf{r2} & \textbf{servers} & \textbf{clients}\\ 
+        \hline\hline
+        \textbf{r1}         & X           & \RED{-}     & \RED{-}         & \RED{-} \\
+        \textbf{r2}         & \RED{-}     & X           & \RED{-}         & \RED{-} \\ 
+        \textbf{servers}    & \RED{r5}    & \RED{r7 r8} & X               & \RED{-} \\ 
+        \textbf{clients}    & \RED{r6}    & \RED{r8 r9} & \RED{r5 r6 r7}  & X \\ 
+        \hline
+    \end{tabular}
+    \caption{Intermediate nodes in the primary routing path from row to column. X represents a path to itself, - represents a direct link without any intermediate node.}
+    \label{tab:primary_path}
+\end{table}
+
+% The table below shows the secondary routing path between two devices, assuming the primary path fails.
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|m{1.5cm}||m{1.5cm}|m{1.5cm}|m{1.5cm}|m{1.5cm}|}
+        \hline
+        \textbf{Path} & \textbf{r1} & \textbf{r2} & \textbf{servers} & \textbf{clients}\\ 
+        \hline\hline
+        \textbf{r1}         & X           & \RED{-}     & \RED{-}        & \RED{-} \\
+        \textbf{r2}         & \RED{-}     & X           & \RED{-}        & \RED{-} \\ 
+        \textbf{servers}    & \RED{r6}    & \RED{r9 r8} & X              & \RED{-} \\ 
+        \textbf{clients}    & \RED{r8 r9} & \RED{r7 r9} & \RED{r6 r7 r8} & X \\ 
+        \hline
+    \end{tabular}
+    \caption{Intermediate nodes in the secondary routing path from row to column (when the primary routing path fails). X represents a path to itself, - represents a direct link without any intermediate node.}
+    \label{tab:secondary_path}
+\end{table}
+
+\subsubsection{Inter-domain routing}
+\todo[inline]{Explain how you realize the BGP policy. You need to translate the general policy description described in the guideline into different conditions/constraints and then specify the BGP filtering rules accordingly. Describe which constraint fulfills which BGP policy and how the BGP policy you apply to the routing information affects the actual data traffic.
+
+You need to consider policies to control both incoming and outgoing traffic. Explain how you enforce traffic to leave your network over the primary link and how you enforce the external traffic to arrive at your network over the primary link. Explain how you ensure that the traffic will leave from/arrive at your network over the backup link when the primary link fails. Explain how you enforce that you only provide transit for AS21 and no other ASes. Specify what prefixes you announce and how you manipulate BGP attributes on them.
+
+It is possible that BGP policy is not consistent with your internal routing, especially when a link fails and creates a loop in the network. You must explain how you prevent routing inconsistency within your network and describe how you ensure that your BGP policy will not conflict with internal routing inside the AS.}
+
+\subsection{Internet service}
+This section describes ISP implementation to fulfill service requirements.
+
+\subsubsection{DNS}
+\todo[inline]{Describe which device you use as the DNS server and what IP address and name you assign to it.
+You need to ensure that all clients and servers can resolve the names of all servers on the Internet. Similarly, you need to make sure that other ASes can resolve the names of devices in your ISP. Briefly explain what you do to ensure your DNS service works as expected.}
+
+\subsubsection{Web}
+\todo[inline]{Describe which device you use as the web server and what IP address and name you assign to it.}
+
+\subsubsection{DHCP}
+\todo[inline]{Describe which device you use as the DHCP server and DHCP relay and what IP addresses and names they have. Briefly explain how you set up the DHCP server and DHCP relay.}
+
+\end{document}
