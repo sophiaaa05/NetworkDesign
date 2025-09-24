@@ -6,7 +6,7 @@ $TTL    60000
                      3600000 ; expire
                      0 ; negative cache ttl
                      )
-@           IN      NS  s.isp110.lab. ; The authoritative nameserver for isp110.lab. is ns.isp110.lab.
+@           IN      NS  ns.isp110.lab. ; The authoritative nameserver for isp110.lab. is ns.isp110.lab.
 ;
 ns          IN      A   1.110.1.2
 www         IN      A   1.110.1.3
