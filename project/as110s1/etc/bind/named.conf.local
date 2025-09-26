@@ -10,3 +10,8 @@ zone "isp110.lab" {
     type master;
     file "/etc/bind/db.isp110.lab";
 };
+
+zone "110.1.in-addr.arpa" {
+        type master;
+        file "/etc/bind/db.110.1";
+};
