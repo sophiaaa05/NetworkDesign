@@ -1,0 +1,37 @@
+$TTL	604800
+@       IN      SOA ns.isp110.lab. root.isp110.lab. (
+			      1		; Serial
+			 604800		; Refresh
+			  86400		; Retry
+			2419200		; Expire
+			 604800     ; Negative Cache TTL 
+             )	
+;
+@		IN	NS	ns.isp110.lab.
+
+; Server names
+2.1.110.1.in-addr.arpa.     IN      PTR   ns.isp110.lab.
+3.1.110.1.in-addr.arpa.     IN      PTR   www.isp110.lab.
+4.1.110.1.in-addr.arpa.     IN      PTR   dhcpd.isp110.lab.
+; R1 Connections
+;5.0.0.1.in-addr.arpa.       IN      PTR   r1-eth0.isp110.lab. ; This IP is out of the zone
+4.0.110.1.in-addr.arpa.     IN      PTR   r1-eth1.isp110.lab.
+2.0.110.1.in-addr.arpa.     IN      PTR   r1-eth2.isp110.lab.
+0.0.110.1.in-addr.arpa.     IN      PTR   r1-eth3.isp110.lab.
+1.2.110.1.in-addr.arpa.     IN      PTR   r1-dummy0.isp110.lab.
+; R2 Connections
+;1.0.21.2.in-addr.arpa.      IN      PTR   r2-eth0.isp110.lab. ; This IP is out of the zone
+8.0.110.1.in-addr.arpa.     IN      PTR   r2-eth1.isp110.lab.
+1.0.110.1.in-addr.arpa.     IN      PTR   r2-eth2.isp110.lab.
+2.2.110.1.in-addr.arpa.     IN      PTR   r2-dummy0.isp110.lab.
+; R3 Connections
+1.1.110.1.in-addr.arpa.     IN      PTR   r3-eth0.isp110.lab.
+6.0.110.1.in-addr.arpa.     IN      PTR   r3-eth1.isp110.lab.
+3.0.110.1.in-addr.arpa.     IN      PTR   r3-eth2.isp110.lab.
+9.0.110.1.in-addr.arpa.     IN      PTR   r3-eth3.isp110.lab.
+3.2.110.1.in-addr.arpa.     IN      PTR   r3-dummy0.isp110.lab.
+; R4 Connections
+17.1.110.1.in-addr.arpa.    IN      PTR   r4-eth0.isp110.lab.
+7.0.110.1.in-addr.arpa.     IN      PTR   r4-eth1.isp110.lab.
+5.0.110.1.in-addr.arpa.     IN      PTR   r4-eth2.isp110.lab.
+4.2.110.1.in-addr.arpa.     IN      PTR   r4-dummy0.isp110.lab.
