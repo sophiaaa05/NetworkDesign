@@ -1,10 +1,10 @@
 $TTL    60000
 @           IN      SOA ns.isp110.lab. root.isp110.lab. (
-                     2006031201 ; Serial
-                     28800      ; Refresh
-                     14400      ; Retry
-                     3600000    ; Expire
-                     0          ; Negative cache TTL
+                              1		; Serial
+                         604800		; Refresh
+                          86400		; Retry
+                        2419200		; Expire
+                         604800     ; Negative Cache TTL 
                      )
 @           IN      NS  ns.isp110.lab. ; The authoritative nameserver for isp110.lab. is ns.isp110.lab.
 ; Server names
@@ -33,3 +33,7 @@ r4-eth0     IN      A   1.110.1.17
 r4-eth1     IN      A   1.110.0.7
 r4-eth2     IN      A   1.110.0.5
 r4-dummy0   IN      A   1.110.2.4
+; Clients
+as110c1     IN      A   1.110.1.18
+as110c2     IN      A   1.110.1.19
+
